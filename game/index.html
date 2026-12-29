@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curling Clash — draw, takeout, sweep</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif;
+         background: linear-gradient(160deg, #071a33, #0d355e); color: #eaf4ff; min-height: 100vh; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 14px 16px 22px; }
+  h1 { margin: 2px 0; font-size: 34px; letter-spacing: 2px; }
+  h1 span { color: #ffd166; }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+  .pill { background: #ffffff1c; border: 1px solid #ffffff33; border-radius: 999px; padding: 7px 13px; font-weight: 700; }
+  button { background: #ffd166; border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 800; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  canvas { width: 100%; height: auto; display: block; background: #dceefb;
+           border-radius: 16px; box-shadow: 0 18px 50px #0008; touch-action: none; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 14px; align-items: end; margin: 14px 0; }
+  label { font-weight: 700; font-size: 14px; }
+  input[type=range] { width: 100%; }
+  .card { background: #ffffff14; border: 1px solid #ffffff2a; border-radius: 14px; padding: 14px; line-height: 1.55; }
+  .msg { font-size: 19px; font-weight: 800; min-height: 28px; color: #ffd166; }
+  @media (max-width: 640px) { .controls { grid-template-columns: 1fr 1fr; } h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CURLING <span>CLASH</span></h1>
+  <div class="bar">
+    <span class="pill">🔴 You <b id="ys">0</b></span>
+    <span class="pill">🔵 AI <b id="as">0</b></span>
+    <span class="pill">End <b id="end">1</b>/3</span>
+    <span class="pill" id="hammer">🔨 Hammer: You</span>
+    <span class="pill">Stones left — You <b id="yl">4</b> · AI <b id="al">4</b></span>
+    <button id="restart">↻ Restart match</button>
+  </div>
+  <div class="msg" id="msg">Your throw — drag back, release to throw.</div>
+  <canvas id="cv" width="960" height="540" aria-label="Curling sheet seen from above"></canvas>
+  <div class="controls">
+    <label>Angle <span id="av">0°</span> (← →)<input id="angle" type="range" min="-14" max="14" step="0.2" value="0"></label>
+    <label>Weight <span id="pv">72</span> (↑ ↓)<input id="power" type="range" min="30" max="100" step="1" value="72"></label>
+    <button id="spinBtn">Curl: out-turn ▶ (Q)</button>
+    <button id="throwBtn">🥌 THROW</button>
+  </div>
+  <div class="card"><b>How to play</b> — You (red) vs the AI skip (blue), 4 stones each per end, 3 ends.
+  <b>Drag back</b> on the ice to set weight and line, <b>release to throw</b> (or sliders + THROW / Space).
+  <b>Q</b> flips the curl. While your stone slides, <b>hold mouse or Space to sweep</b> — brushing warms the ice,
+  so the stone runs farther and straighter — and tap <b>A / D</b> to bend it. Stones collide: knock rivals out
+  of the house with a takeout (weight 88+), or feather a draw (68–76) onto the button. Only the team with the
+  stone closest to the button scores, one point per stone inside the opponent's best. The team that doesn't
+  score gets <b>hammer</b> — last stone — next end.</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
